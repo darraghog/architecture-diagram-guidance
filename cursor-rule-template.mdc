@@ -1,0 +1,17 @@
+---
+description: Architecture diagram guidance using C4 model and Structurizr; AWS deployment conventions
+globs: "**/*.dsl,**/structurizr/**/*,**/architecture/**/*.md,**/docs/architecture/**"
+alwaysApply: false
+---
+
+# Architecture diagrams (C4 + AWS)
+
+Use when creating or editing architecture diagrams or Structurizr DSL. Define architecture in Structurizr DSL (`.dsl`) as the single source of truth; export to Mermaid, PlantUML, or Draw.io via scripts.
+
+**C4:** System context (one box per system; 5–9 elements; active relationship labels). Container (deployable units; one diagram per system). Component (one per container when needed; cohesive modules). Deployment (environments, AWS nodes, containerInstance placement; tag AWS/service for icons).
+
+**AWS deployment:** Name environments; model Region → service nodes; tag nodes (e.g. AWS, Lambda, S3); use C4-PlantUML or Mermaid + cloud icon sets.
+
+**Structurizr:** Define views (systemContext, container, component, deployment * env); use include * and autoLayout. Mermaid needs "securityLevel": "loose"; PlantUML use plantuml/c4plantuml; Draw.io use PlantUML insert + AWS shape library.
+
+Copy this file to your project as `.cursor/rules/architecture-diagrams.mdc`. See architecture-diagram-guidance/ for full best practices and export scripts.
